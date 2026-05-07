@@ -6,7 +6,8 @@ func Help() error {
 	fmt.Println("Welcome to the Pokedex!")
 	fmt.Println("Usage:")
 	fmt.Println("")
-	fmt.Println("help: Displays a help message")
-	fmt.Println("exit: Exit the Pokedex")
+	for _, command := range GetRegister() {
+		fmt.Printf("%s: %s\n", command.name, command.description)
+	}
 	return nil
 }
