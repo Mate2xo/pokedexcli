@@ -1,9 +1,11 @@
 package commands
 
+import "github.com/Mate2xo/pokedexcli/internal/config"
+
 type cliCommand struct {
 	name        string
 	description string
-	Callback    func() error
+	Callback    func(*config.Global) error
 }
 
 func GetRegister() map[string]cliCommand {
@@ -15,8 +17,13 @@ func GetRegister() map[string]cliCommand {
 		},
 		"map": {
 			name:        "map",
-			description: "Displays the name of 20 location areas in the Pokemon World",
+			description: "Displays the name of the next 20 location areas in the Pokemon World",
 			Callback:    Map,
+		},
+		"mapb": {
+			name:        "mapb",
+			description: "Displays the name of the previous 20 location areas in the Pokemon World",
+			Callback:    MapB,
 		},
 		"help": {
 			name:        "help",

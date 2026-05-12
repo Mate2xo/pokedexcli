@@ -1,5 +1,13 @@
 package main
 
+import (
+	"github.com/Mate2xo/pokedexcli/internal/config"
+	"github.com/Mate2xo/pokedexcli/internal/pokeapi"
+)
+
 func main() {
-	initRepl()
+	cfg := config.Global{
+		PokeapiClient: pokeapi.NewClient(),
+	}
+	initRepl(cfg)
 }

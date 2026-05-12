@@ -4,9 +4,11 @@ package commands
 import (
 	"fmt"
 	"os"
+
+	"github.com/Mate2xo/pokedexcli/internal/config"
 )
 
-func Exit() error {
+func Exit(*config.Global) error {
 	fmt.Println("Closing the Pokedex... Goodbye!")
 	os.Exit(0)
 	return nil

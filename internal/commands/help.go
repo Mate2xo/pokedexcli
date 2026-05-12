@@ -1,8 +1,12 @@
 package commands
 
-import "fmt"
+import (
+	"fmt"
 
-func Help() error {
+	"github.com/Mate2xo/pokedexcli/internal/config"
+)
+
+func Help(*config.Global) error {
 	fmt.Println("Welcome to the Pokedex!")
 	fmt.Println("Usage:")
 	fmt.Println("")
