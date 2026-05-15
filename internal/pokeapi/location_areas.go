@@ -5,25 +5,26 @@ package pokeapi
 import (
 	"encoding/json"
 	"fmt"
-	"io"
 )
 
-func (client Client) LocationAreas(pageURL *string) (LocationAreasResponse, error) {
+type LocationAreasResponse struct {
+	Next     *string `json:"next"`
+	Previous *string `json:"previous"`
+	Results  []struct {
+		Name string `json:"name"`
+	} `json:"results"`
+}
+
+func (client *Client) LocationAreas(pageURL *string) (LocationAreasResponse, error) {
 	url := baseURL + "location-area/"
 	if pageURL != nil {
 		url = *pageURL
 	}
 
-	response, err := client.http.Get(url)
+	body, err := client.fetchOrGetBody(url)
 	if err != nil {
 		return LocationAreasResponse{}, err
 	}
-
-	body, err := io.ReadAll(response.Body)
-	if err != nil {
-		return LocationAreasResponse{}, err
-	}
-	defer response.Body.Close()
 
 	locationAreasResponse := LocationAreasResponse{}
 	err = json.Unmarshal(body, &locationAreasResponse)
@@ -33,10 +34,11 @@ func (client Client) LocationAreas(pageURL *string) (LocationAreasResponse, erro
 	return locationAreasResponse, nil
 }
 
-type LocationAreasResponse struct {
-	Next     *string `json:"next"`
-	Previous *string `json:"previous"`
-	Results  []struct {
-		Name string `json:"name"`
-	} `json:"results"`
+func (client *Client) fetchOrGetBody(url string) ([]byte, error) {
+	cached, found := client.cache.Get(url)
+	if found {
+		return cached, nil
+	} else {
+		return client.getBody(url)
+	}
 }

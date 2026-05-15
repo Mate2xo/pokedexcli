@@ -14,7 +14,7 @@ func Map(cfg *config.Global) error {
 		return err
 	}
 
-	updateCachedURLsAndPrintResults(cfg, response)
+	updatePagesURLsAndPrintResults(cfg, response)
 	return nil
 }
 
@@ -29,15 +29,16 @@ func MapB(cfg *config.Global) error {
 		return err
 	}
 
-	updateCachedURLsAndPrintResults(cfg, response)
+	updatePagesURLsAndPrintResults(cfg, response)
 	return nil
 }
 
 // private
 
-func updateCachedURLsAndPrintResults(cfg *config.Global, response pokeapi.LocationAreasResponse) {
-	cfg.LocationAreaUrls.Next = response.Next
+func updatePagesURLsAndPrintResults(cfg *config.Global, response pokeapi.LocationAreasResponse) {
 	cfg.LocationAreaUrls.Previous = response.Previous
+	cfg.LocationAreaUrls.Next = response.Next
+
 	for _, area := range response.Results {
 		fmt.Println(area.Name)
 	}
