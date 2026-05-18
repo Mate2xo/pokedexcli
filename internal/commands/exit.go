@@ -8,7 +8,7 @@ import (
 	"github.com/Mate2xo/pokedexcli/internal/config"
 )
 
-func Exit(*config.Global) error {
+func Exit(*config.Global, ...string) error {
 	fmt.Println("Closing the Pokedex... Goodbye!")
 	os.Exit(0)
 	return nil

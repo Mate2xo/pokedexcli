@@ -3,30 +3,35 @@ package commands
 import "github.com/Mate2xo/pokedexcli/internal/config"
 
 type cliCommand struct {
-	name        string
+	Name        string
 	description string
-	Callback    func(*config.Global) error
+	Callback    func(cfg *config.Global, args ...string) error
 }
 
 func GetRegister() map[string]cliCommand {
 	return map[string]cliCommand{
 		"exit": {
-			name:        "exit",
+			Name:        "exit",
 			description: "Exit the Pokedex",
 			Callback:    Exit,
 		},
+		"explore": {
+			Name:        "explore <location area name>",
+			description: "List encounterable pokemons in a given location area",
+			Callback:    Explore,
+		},
 		"map": {
-			name:        "map",
+			Name:        "map",
 			description: "Displays the name of the next 20 location areas in the Pokemon World",
 			Callback:    Map,
 		},
 		"mapb": {
-			name:        "mapb",
+			Name:        "mapb",
 			description: "Displays the name of the previous 20 location areas in the Pokemon World",
 			Callback:    MapB,
 		},
 		"help": {
-			name:        "help",
+			Name:        "help",
 			description: "Show available commands and their descriptions",
 			Callback:    Help,
 		},

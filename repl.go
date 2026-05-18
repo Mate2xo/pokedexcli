@@ -25,13 +25,16 @@ func initRepl(cfg config.Global) {
 			continue
 		}
 
-		command, exists := commands.GetRegister()[input[0]]
+		commandName := input[0]
+		args := input[1:]
+
+		command, exists := commands.GetRegister()[commandName]
 		if !exists {
-			fmt.Printf("Unknown command: '%s'\n", input[0])
+			fmt.Printf("Unknown command: '%s'\n", commandName)
 			continue
 		}
 
-		err := command.Callback(&cfg)
+		err := command.Callback(&cfg, args...)
 		if err != nil {
 			fmt.Printf("/!\\ Error on 'commands.%s' call -> %v\n", cases.Title(language.English).String(input[0]), err)
 		}

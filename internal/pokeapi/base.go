@@ -24,6 +24,15 @@ func NewClient(timeout, cacheExpiration time.Duration) Client {
 	}
 }
 
+func (client *Client) fetchOrGetBody(url string) ([]byte, error) {
+	cached, found := client.cache.Get(url)
+	if found {
+		return cached, nil
+	} else {
+		return client.getBody(url)
+	}
+}
+
 func (client *Client) getBody(url string) ([]byte, error) {
 	response, err := client.http.Get(url)
 	if err != nil {

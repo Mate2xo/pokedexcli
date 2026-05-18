@@ -15,6 +15,16 @@ type LocationAreasResponse struct {
 	} `json:"results"`
 }
 
+type LocationAreaResponse struct {
+	ID                int    `json:"id"`
+	Name              string `json:"name"`
+	PokemonEncounters []struct {
+		Pokemon struct {
+			Name string `json:"name"`
+		} `json:"pokemon"`
+	} `json:"pokemon_encounters"`
+}
+
 func (client *Client) LocationAreas(pageURL *string) (LocationAreasResponse, error) {
 	url := baseURL + "location-area/"
 	if pageURL != nil {
@@ -34,11 +44,22 @@ func (client *Client) LocationAreas(pageURL *string) (LocationAreasResponse, err
 	return locationAreasResponse, nil
 }
 
-func (client *Client) fetchOrGetBody(url string) ([]byte, error) {
-	cached, found := client.cache.Get(url)
-	if found {
-		return cached, nil
-	} else {
-		return client.getBody(url)
+func (client Client) LocationArea(name string) (LocationAreaResponse, error) {
+	url := baseURL + "location-area/" + name
+
+	body, err := client.fetchOrGetBody(url)
+	if err != nil {
+		return LocationAreaResponse{}, err
 	}
+	if string(body) == "Not Found" {
+		return LocationAreaResponse{}, fmt.Errorf("location area '%s' not found", name)
+	}
+
+	locationAreaResponse := LocationAreaResponse{}
+	err = json.Unmarshal(body, &locationAreaResponse)
+	if err != nil {
+		return LocationAreaResponse{}, fmt.Errorf("while decoding `response.Body` -> %v", err)
+	}
+
+	return locationAreaResponse, nil
 }

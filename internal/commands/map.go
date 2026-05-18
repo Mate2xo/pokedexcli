@@ -8,7 +8,7 @@ import (
 	"github.com/Mate2xo/pokedexcli/internal/pokeapi"
 )
 
-func Map(cfg *config.Global) error {
+func Map(cfg *config.Global, args ...string) error {
 	response, err := cfg.PokeapiClient.LocationAreas(cfg.LocationAreaUrls.Next)
 	if err != nil {
 		return err
@@ -18,7 +18,7 @@ func Map(cfg *config.Global) error {
 	return nil
 }
 
-func MapB(cfg *config.Global) error {
+func MapB(cfg *config.Global, args ...string) error {
 	previousAddr := cfg.LocationAreaUrls.Previous
 	if previousAddr == nil {
 		return errors.New("you're on the first page")
