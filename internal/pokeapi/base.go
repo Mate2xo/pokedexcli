@@ -1,6 +1,9 @@
 package pokeapi
 
 import (
+	"encoding/json"
+	"errors"
+	"fmt"
 	"io"
 	"net/http"
 	"time"
@@ -22,6 +25,23 @@ func NewClient(timeout, cacheExpiration time.Duration) Client {
 		},
 		cache: pokecache.NewCache(cacheExpiration),
 	}
+}
+
+func (client *Client) getResource(url string, obj any) error {
+	body, err := client.fetchOrGetBody(url)
+	if err != nil {
+		return err
+	}
+
+	if string(body) == "Not Found" {
+		return errors.New("resource not found")
+	}
+
+	err = json.Unmarshal(body, &obj)
+	if err != nil {
+		return fmt.Errorf("while decoding `response.Body` -> %v", err)
+	}
+	return nil
 }
 
 func (client *Client) fetchOrGetBody(url string) ([]byte, error) {
