@@ -34,7 +34,7 @@ func (client *Client) getResource(url string, obj any) error {
 
 	err = json.Unmarshal(body, &obj)
 	if err != nil {
-		return fmt.Errorf("while decoding `response.Body` -> %v", err)
+		return fmt.Errorf("while decoding `response.Body` -> %w", err)
 	}
 	return nil
 }
