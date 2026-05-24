@@ -2,7 +2,6 @@ package pokeapi
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -33,10 +32,6 @@ func (client *Client) getResource(url string, obj any) error {
 		return err
 	}
 
-	if string(body) == "Not Found" {
-		return errors.New("resource not found")
-	}
-
 	err = json.Unmarshal(body, &obj)
 	if err != nil {
 		return fmt.Errorf("while decoding `response.Body` -> %v", err)
@@ -58,14 +53,26 @@ func (client *Client) getBody(url string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-
 	body, err := io.ReadAll(response.Body)
 	if err != nil {
 		return nil, err
 	}
 	defer response.Body.Close()
 
+	if response.StatusCode > 399 {
+		return body, HTTPError{status: response.Status, body: body}
+	}
+
 	client.cache.Add(string(url), body)
 
 	return body, nil
+}
+
+type HTTPError struct {
+	status string
+	body   []byte
+}
+
+func (e HTTPError) Error() string {
+	return fmt.Sprintf("response failed with status %s: %s", e.status, string(e.body))
 }
