@@ -25,6 +25,11 @@ func GetRegister() map[string]cliCommand {
 			description: "List encounterable pokemons in a given location area",
 			Callback:    Explore,
 		},
+		"inspect": {
+			Name:        "inspect <pokemon name>",
+			description: "Prints stats about a caught pokemon",
+			Callback:    Inspect,
+		},
 		"map": {
 			Name:        "map",
 			description: "Displays the name of the next 20 location areas in the Pokemon World",
