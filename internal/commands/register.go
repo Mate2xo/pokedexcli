@@ -40,6 +40,11 @@ func GetRegister() map[string]cliCommand {
 			description: "Displays the name of the previous 20 location areas in the Pokemon World",
 			Callback:    MapB,
 		},
+		"pokedex": {
+			Name:        "pokedex",
+			description: "Shows all caught pokemons",
+			Callback:    Pokedex,
+		},
 		"help": {
 			Name:        "help",
 			description: "Show available commands and their descriptions",
