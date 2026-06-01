@@ -21,13 +21,13 @@ type LocationAreaResponse struct {
 }
 
 func (client *Client) LocationAreas(pageURL *string) (LocationAreasResponse, error) {
-	url := baseURL + "location-area/"
+	endpoint := baseURL + "location-area/"
 	if pageURL != nil {
-		url = *pageURL
+		endpoint = *pageURL
 	}
 
 	locationAreasResponse := LocationAreasResponse{}
-	err := client.getResource(url, &locationAreasResponse)
+	err := client.getResource(endpoint, &locationAreasResponse)
 	if err != nil {
 		return LocationAreasResponse{}, err
 	}
@@ -36,10 +36,10 @@ func (client *Client) LocationAreas(pageURL *string) (LocationAreasResponse, err
 }
 
 func (client Client) LocationArea(name string) (LocationAreaResponse, error) {
-	url := baseURL + "location-area/" + name
+	endpoint := baseURL + "location-area/" + name
 
 	locationAreaResponse := LocationAreaResponse{}
-	err := client.getResource(url, &locationAreaResponse)
+	err := client.getResource(endpoint, &locationAreaResponse)
 	if err != nil {
 		return LocationAreaResponse{}, err
 	}

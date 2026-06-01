@@ -15,6 +15,11 @@ func GetRegister() map[string]cliCommand {
 			description: "Exit the Pokedex",
 			Callback:    Exit,
 		},
+		"catch": {
+			Name:        "catch <pokemon name>",
+			description: "Try to catch a given pokemon",
+			Callback:    Catch,
+		},
 		"explore": {
 			Name:        "explore <location area name>",
 			description: "List encounterable pokemons in a given location area",

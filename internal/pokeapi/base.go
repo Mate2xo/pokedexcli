@@ -10,16 +10,26 @@ import (
 	"github.com/Mate2xo/pokedexcli/internal/pokecache"
 )
 
+const baseURL string = "https://pokeapi.co/api/v2/"
+
+type Endpoints interface {
+	Pokemon(name string) (Pokemon, error)
+	LocationArea(url string) (LocationAreaResponse, error)
+	LocationAreas(url *string) (LocationAreasResponse, error)
+}
+
 type Client struct {
-	http  http.Client
+	http  HTTPClient
 	cache *pokecache.Cache
 }
 
-const baseURL string = "https://pokeapi.co/api/v2/"
+type HTTPClient interface {
+	Get(url string) (*http.Response, error)
+}
 
-func NewClient(timeout, cacheExpiration time.Duration) Client {
-	return Client{
-		http: http.Client{
+func NewClient(timeout, cacheExpiration time.Duration) *Client {
+	return &Client{
+		http: &http.Client{
 			Timeout: timeout,
 		},
 		cache: pokecache.NewCache(cacheExpiration),
